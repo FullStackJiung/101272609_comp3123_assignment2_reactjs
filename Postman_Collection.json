@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "COMP3123 Assignment II",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "eid",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Signup",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/user/signup",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"studentA\", \"email\": \"studentA@example.com\", \"password\": \"ExamplePass123\"}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/user/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"studentA\", \"password\": \"ExamplePass123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if(pm.response.code===200) pm.collectionVariables.set(\"token\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/emp/employees",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"first_name\": \"Alex\", \"last_name\": \"Kim\", \"email\": \"alex@example.com\", \"position\": \"Developer\", \"department\": \"IT\", \"salary\": 55000, \"date_of_joining\": \"2026-01-01\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if(pm.response.code===201) pm.collectionVariables.set(\"eid\",pm.response.json().employee._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/emp/employees"
+      }
+    },
+    {
+      "name": "Details",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/emp/employees/{{eid}}"
+      }
+    },
+    {
+      "name": "Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/emp/employees/{{eid}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"first_name\": \"Alex\", \"last_name\": \"Kim\", \"email\": \"alex@example.com\", \"position\": \"Developer\", \"department\": \"IT\", \"salary\": 60000, \"date_of_joining\": \"2026-01-01\"}"
+        }
+      }
+    },
+    {
+      "name": "Search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/emp/employees/search?department=IT&position=Developer"
+      }
+    },
+    {
+      "name": "Upload picture",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/emp/employees/{{eid}}",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "first_name",
+              "value": "Alex",
+              "type": "text"
+            },
+            {
+              "key": "last_name",
+              "value": "Kim",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "alex@example.com",
+              "type": "text"
+            },
+            {
+              "key": "position",
+              "value": "Developer",
+              "type": "text"
+            },
+            {
+              "key": "department",
+              "value": "IT",
+              "type": "text"
+            },
+            {
+              "key": "salary",
+              "value": "55000",
+              "type": "text"
+            },
+            {
+              "key": "date_of_joining",
+              "value": "2026-01-01",
+              "type": "text"
+            },
+            {
+              "key": "profile_picture",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/emp/employees?eid={{eid}}"
+      }
+    },
+    {
+      "name": "Missing token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/emp/employees"
+      }
+    }
+  ]
+}
